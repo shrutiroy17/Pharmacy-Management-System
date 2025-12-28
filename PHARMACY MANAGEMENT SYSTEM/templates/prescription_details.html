@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prescription Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Prescription Details</h2>
+        <div class="details-container">
+            <div class="detail-row">
+                <span class="detail-label">Customer ID:</span>
+                <span class="detail-value">{{ prescription.Cust_ID }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Customer Name:</span>
+                <span class="detail-value">{{ prescription.Cust_Name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Medical Condition:</span>
+                <span class="detail-value">{{ prescription.Medical_Condition }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Prescribed Drug:</span>
+                <span class="detail-value">{{ prescription.Drug_Name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Calculated Dosage:</span>
+                <span class="detail-value">{{ prescription.Calculated_Dosage }} mg</span>
+            </div>
+        </div>
+        <div class="button-container">
+            <a class="button" href="{{ url_for('prescription') }}">Create New Prescription</a>
+            <a class="button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html> 

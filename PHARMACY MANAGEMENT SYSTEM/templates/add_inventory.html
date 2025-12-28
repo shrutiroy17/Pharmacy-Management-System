@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Inventory Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Add New Inventory Item</h2>
+        <form method="POST">
+            <div class="input-group">
+                <label>Drug Name</label>
+                <input type="text" name="drug_name" required>
+            </div>
+            <div class="input-group">
+                <label>Quantity</label>
+                <input type="number" name="quantity" required min="0">
+            </div>
+            <div class="input-group">
+                <label>Category</label>
+                <select name="category" required>
+                    <option value="Tablet">Tablet</option>
+                    <option value="Syrup">Syrup</option>
+                    <option value="Injection">Injection</option>
+                    <option value="Capsule">Capsule</option>
+                    <option value="Gel">Gel</option>
+                    <option value="Cream">Cream</option>
+                    <option value="Drops">Drops</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Expiry Date</label>
+                <input type="date" name="expiry" required>
+            </div>
+            <div class="input-group">
+                <label>Selling Price</label>
+                <input type="number" name="selling_price" required min="0" step="0.01">
+            </div>
+            <button type="submit">Add Item</button>
+        </form>
+        <a class="button" href="{{ url_for('inventory') }}">Back to Inventory</a>
+    </div>
+</body>
+</html>

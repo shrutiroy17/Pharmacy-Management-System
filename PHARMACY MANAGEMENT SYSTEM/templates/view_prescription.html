@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prescription Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Prescription Details</h2>
+        <div class="prescription-details">
+            <div class="section">
+                <h3>Patient Information</h3>
+                <p><strong>Name:</strong> {{ prescription.Cust_Name }}</p>
+                <p><strong>Medical Condition:</strong> {{ prescription.Medical_Condition }}</p>
+                <p><strong>Weight:</strong> {{ prescription.Weight }} kg</p>
+                <p><strong>Age:</strong> {{ prescription.Age }}</p>
+                <p><strong>Gender:</strong> {{ prescription.Gender }}</p>
+            </div>
+
+            <div class="section">
+                <h3>Medication Details</h3>
+                <p><strong>Medication:</strong> {{ prescription.Drug_Name }}</p>
+                <p><strong>Category:</strong> {{ prescription.Category }}</p>
+                <p><strong>Expiry Date:</strong> {{ prescription.Expiry }}</p>
+            </div>
+
+            <div class="section">
+                <h3>Prescription Details</h3>
+                <p><strong>Dosage Per Kg:</strong> {{ prescription.Dosage_Per_Kg }} mg/kg</p>
+                <p><strong>Calculated Dosage:</strong> {{ prescription.Calculated_Dosage }} mg</p>
+                <p><strong>Frequency:</strong> {{ prescription.Frequency }}</p>
+                <p><strong>Duration:</strong> {{ prescription.Duration }}</p>
+                <p><strong>Prescription Date:</strong> {{ prescription.Prescription_Date }}</p>
+            </div>
+
+            <div class="section">
+                <h3>Emergency Contact</h3>
+                <p><strong>Contact Name:</strong> {{ prescription.Emergency_Contact }}</p>
+                <p><strong>Phone Number:</strong> {{ prescription.Emergency_Phone }}</p>
+            </div>
+        </div>
+        <a class="button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+</body>
+</html> 

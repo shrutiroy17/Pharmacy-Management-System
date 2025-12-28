@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dosage Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Dosage Report</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Customer Name</th>
+                    <th>Medical Condition</th>
+                    <th>Drug Name</th>
+                    <th>Calculated Dosage (mg)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in report %}
+                <tr>
+                    <td>{{ record.Cust_ID }}</td>
+                    <td>{{ record.Cust_Name }}</td>
+                    <td>{{ record.Medical_Condition }}</td>
+                    <td>{{ record.Drug_Name }}</td>
+                    <td>{{ record.Calculated_Dosage }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="button-container">
+            <a class="button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Customers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Customer List</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Name</th>
+                    <th>Medical Condition</th>
+                    <th>Weight (kg)</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>City</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.Cust_ID }}</td>
+                    <td>{{ customer.Cust_Name }}</td>
+                    <td>{{ customer.Medical_Condition }}</td>
+                    <td>{{ customer.Weight }}</td>
+                    <td>{{ customer.Age }}</td>
+                    <td>{{ customer.Gender }}</td>
+                    <td>{{ customer.City }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="button-container">
+            <a class="button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html> 
